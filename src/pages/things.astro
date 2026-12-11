@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const archiveCards = [
+const thingsCards = [
   {
-    href: "/archive/cool-websites",
+    href: "/things/cool-websites",
     title: "having fun on the computer",
     description: "cool websites",
     size: "large"
@@ -33,7 +33,7 @@ const archiveCards = [
     size: "small"
   },
   {
-    href: "/archive/favorite-videos",
+    href: "/things/favorite-videos",
     title: "favorite videos",
     description: "my favorite youtube videos",
     size: "medium"
@@ -47,12 +47,12 @@ const archiveCards = [
 ];
 ---
 
-<BaseLayout title="archive — corb.cc">
-  <section class="archive-collage" aria-label="Archive">
-    {archiveCards.map((card) => (
+<BaseLayout title="things — corb.cc">
+  <section class="things-collage" aria-label="Things">
+    {thingsCards.map((card) => (
       <a
         href={card.href}
-        class={`archive-card ${card.size}`}
+        class={`things-card ${card.size}`}
       >
         <span class="arrow">↗</span>
 
@@ -66,14 +66,14 @@ const archiveCards = [
 </BaseLayout>
 
 <style>
-  .archive-collage {
+  .things-collage {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 1.2rem;
     padding-top: 1.6rem;
   }
 
-  .archive-card {
+  .things-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -89,15 +89,15 @@ const archiveCards = [
     text-decoration: none;
   }
 
-  .archive-card.large {
+  .things-card.large {
     grid-column: span 6;
   }
 
-  .archive-card.medium {
+  .things-card.medium {
     grid-column: span 4;
   }
 
-  .archive-card.small {
+  .things-card.small {
     grid-column: span 3;
   }
 
@@ -124,37 +124,37 @@ const archiveCards = [
     transition: color 180ms ease;
   }
 
-  .archive-card:hover {
+  .things-card:hover {
     background: var(--invert);
     color: var(--bg);
     border-color: var(--invert);
   }
 
-  .archive-card:hover .card-body p {
+  .things-card:hover .card-body p {
     color: var(--bg);
   }
 
   @media (max-width: 1100px) {
-    .archive-card.large,
-    .archive-card.medium {
+    .things-card.large,
+    .things-card.medium {
       grid-column: span 6;
     }
 
-    .archive-card.small {
+    .things-card.small {
       grid-column: span 4;
     }
   }
 
   @media (max-width: 900px) {
-    .archive-card.large,
-    .archive-card.medium,
-    .archive-card.small {
+    .things-card.large,
+    .things-card.medium,
+    .things-card.small {
       grid-column: span 12;
     }
   }
 
   @media (max-width: 640px) {
-    .archive-card {
+    .things-card {
       min-height: 11rem;
     }
   }

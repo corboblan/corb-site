@@ -1,2 +1,4 @@
 /fine-arts /stuff 301
 /fine-arts/* /stuff/:splat 301
+/archive /things 301
+/archive/* /things/:splat 301
