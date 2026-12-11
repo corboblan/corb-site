@@ -1,4 +1,36 @@
 @font-face {
+  font-family: "Minion Pro";
+  src: url("/fonts/MinionPro-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Minion Pro";
+  src: url("/fonts/MinionPro-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Minion Pro";
+  src: url("/fonts/MinionPro-It.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Minion Pro";
+  src: url("/fonts/MinionPro-BoldIt.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "PixelGeorgia";
   src: url("/fonts/LoRes21OTSerif-Regular.woff2") format("woff2");
   font-weight: normal;
@@ -46,7 +78,7 @@ body {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: "Minion Pro", Georgia, "Times New Roman", Times, serif;
   overflow-x: clip;
 }
 
