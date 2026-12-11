@@ -32,6 +32,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   margin: 0;
@@ -95,6 +99,10 @@ img {
   z-index: 4;
   padding-top: 1rem;
   background: var(--bg);
+}
+
+.site-header > .rule {
+  margin-inline: calc(50% - 50vw);
 }
 
 .masthead {

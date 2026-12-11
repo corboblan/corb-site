@@ -1,14 +1,10 @@
 ---
-const navItems = [
-  { href: "/films", label: "films", color: "var(--blue)" },
-  { href: "/photos", label: "photos", color: "var(--red)" },
-  { href: "/things", label: "things", color: "var(--green)" },
-  { href: "/stuff", label: "stuff", color: "var(--lavender)" },
-  { href: "/under-construction", label: "writing", color: "var(--brown)" },
-  { href: "/play", label: "play", color: "var(--yellow)" },
-  { href: "/about", label: "about", color: "var(--text)" },
-  { href: "/contact", label: "contact", color: "var(--brown)" }
-];
+interface Props {
+  navItems: { href: string; label: string; color: string }[];
+  isCurrentSection: (href: string) => boolean;
+}
+
+const { navItems, isCurrentSection } = Astro.props;
 ---
 
 <details class="site-index">
@@ -21,7 +17,7 @@ const navItems = [
     <ul>
       {navItems.map((item) => (
         <li>
-          <a href={item.href}>
+          <a href={item.href} aria-current={isCurrentSection(item.href) ? "page" : undefined}>
             <span class="menu-word" style={`--menu-color:${item.color}`}>{item.label}</span>
           </a>
         </li>
