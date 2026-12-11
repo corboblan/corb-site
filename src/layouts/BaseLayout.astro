@@ -29,27 +29,17 @@ const isCurrentSection = (href: string) =>
   </head>
 
   <body>
-    <main class="page-shell">
+    <div class="page-shell">
       <header class="site-header">
         <div class="masthead">
-          <div class="masthead-left">
-            <span class="tiny-box">◻</span>
-            <span class="tiny-box">✉</span>
-            <span class="tiny-note">having fun on the computer</span>
-          </div>
-
           <div class="site-mark">
-            <a href="/">corb.cc</a>
+            <a href="/" aria-current={currentPath === "/" ? "page" : undefined}>corb.cc</a>
           </div>
-
-          <div class="masthead-right" aria-hidden="true"></div>
         </div>
 
         <div class="rule"></div>
 
         <section class="top-strip">
-          <p class="stamp">daily updates; occasionally.</p>
-
           <nav class="top-nav" aria-label="Primary">
             {topNavItems.map((item) => (
               <a
@@ -68,8 +58,15 @@ const isCurrentSection = (href: string) =>
         <div class="rule dashed"></div>
       </header>
 
-      <slot />
-    </main>
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <slot name="footer-left" />
+        <p class="footer-stamp">daily updates; occasionally.</p>
+      </footer>
+    </div>
 
     <script>
       document.querySelectorAll(".wave-hover").forEach((el) => {

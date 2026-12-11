@@ -67,9 +67,7 @@ const floatingBits = [
 
   <div class="rule dashed"></div>
 
-  <footer class="footer">
-    <p>corb.cc — issue zero</p>
-  </footer>
+  <p slot="footer-left">corb.cc — issue zero</p>
 </BaseLayout>
 
 <style>
@@ -143,16 +141,6 @@ const floatingBits = [
     font-size: 0.88rem;
   }
 
-  .footer {
-    padding-top: 1rem;
-    color: var(--soft);
-    font-size: 0.9rem;
-  }
-
-  .footer p {
-    margin: 0;
-  }
-
   @media (max-width: 980px) {
     .hero {
       grid-template-columns: 1fr;
@@ -191,10 +179,6 @@ const floatingBits = [
     .card-caption {
       margin-top: 0.5rem;
       font-size: 0.84rem;
-    }
-
-    .footer {
-      font-size: 0.82rem;
     }
 
     .floating-bit {

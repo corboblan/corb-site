@@ -55,6 +55,9 @@ img {
 ========================= */
 
 .page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   position: relative;
   z-index: 1;
   max-width: 1300px;
@@ -95,39 +98,8 @@ img {
 }
 
 .masthead {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
   padding: 0.35rem 0 0.75rem;
-}
-
-.masthead-left,
-.masthead-right {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.masthead-right {
-  justify-content: flex-end;
-}
-
-.tiny-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border: 1px solid var(--text);
-  font-size: 0.78rem;
-  background: white;
-}
-
-.tiny-note {
-  font-size: 0.95rem;
-  color: var(--muted);
-  font-style: italic;
+  text-align: center;
 }
 
 .site-mark {
@@ -151,19 +123,29 @@ img {
 
 .top-strip {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: "stamp nav index";
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+  grid-template-areas: ". nav index";
   gap: 1rem;
   align-items: center;
   padding: 0.7rem 0;
 }
 
-.stamp {
-  grid-area: stamp;
-  margin: 0;
+.site-footer {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--soft);
   font-size: 0.84rem;
-  color: var(--muted);
-  white-space: nowrap;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .footer-stamp {
+  margin-inline-start: auto;
+  text-align: right;
 }
 
 .top-nav {
@@ -186,6 +168,7 @@ img {
   transform: none;
 }
 
+.site-mark a[aria-current="page"],
 .top-nav a.is-active,
 .top-nav a.is-active:hover {
   color: var(--red);
@@ -357,29 +340,6 @@ img {
    RESPONSIVE BASICS
 ========================= */
 
-@media (max-width: 1100px) {
-  .top-nav {
-    justify-content: flex-start;
-  }
-
-  .top-strip {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "stamp index" "nav nav";
-  }
-}
-
-@media (max-width: 900px) {
-  .masthead {
-    grid-template-columns: 1fr;
-  }
-
-  .masthead-right,
-  .site-mark {
-    justify-content: flex-start;
-    text-align: left;
-  }
-}
-
 @media (max-width: 640px) {
   .page-shell {
     padding-inline: 1rem;
@@ -389,17 +349,8 @@ img {
     padding-top: 0.9rem;
   }
 
-  .tiny-note {
-    font-size: 0.88rem;
-  }
-
   .site-mark {
     font-size: 2.4rem;
-  }
-
-  .stamp {
-    font-size: 0.78rem;
-    white-space: normal;
   }
 
   .top-nav {
