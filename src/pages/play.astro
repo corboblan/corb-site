@@ -180,11 +180,7 @@ const sounds = Object.entries(soundFiles)
   <div class="rule"></div>
 
   <section class="sound-section">
-    <div class="sound-heading">
-      <p class="section-label">sound player</p>
-      <h2>things to listen to</h2>
-      <p>songs, sounds, recordings, and whatever else belongs here.</p>
-    </div>
+    <p class="section-label">sound player</p>
 
     {sounds.length > 0 ? (
       <div class="sound-list">
@@ -205,15 +201,6 @@ const sounds = Object.entries(soundFiles)
         <p>no sounds here yet — check back soon.</p>
       </div>
     )}
-  </section>
-
-  <div class="rule"></div>
-
-  <section class="more-soon">
-    <p class="section-label">eventually</p>
-    <p>
-      draggable collage / weird desktop / little game / hidden pages
-    </p>
   </section>
 
   <script define:vars={{ topParts, middleParts, bottomParts }}>
@@ -457,30 +444,8 @@ const sounds = Object.entries(soundFiles)
     margin-top: 1rem;
   }
 
-  .more-soon {
-    padding-top: 1.2rem;
-  }
-
   .sound-section {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 2rem;
     padding: 1.8rem 0;
-  }
-
-  .sound-heading h2 {
-    margin: 0;
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-weight: 500;
-  }
-
-  .sound-heading p:last-child {
-    max-width: 28rem;
-    margin: 0.9rem 0 0;
-    color: var(--muted);
-    line-height: 1.7;
   }
 
   .sound-list {
@@ -537,8 +502,7 @@ const sounds = Object.entries(soundFiles)
   }
 
   @media (max-width: 900px) {
-    .flipbook-section,
-    .sound-section {
+    .flipbook-section {
       grid-template-columns: 1fr;
     }
   }

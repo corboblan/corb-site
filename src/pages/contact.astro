@@ -17,35 +17,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <div class="rule dashed"></div>
 
-  <section class="contact-grid">
-    <div class="contact-main">
-      <p class="section-label">email</p>
-      <p class="contact-line">
-        <a href="mailto:youremail@gmail.com">corbinlowryart@gmail.com</a>
-      </p>
+  <section class="contact-methods">
+    <p class="section-label">email</p>
+    <p class="contact-line">
+      <a href="mailto:youremail@gmail.com">corbinlowryart@gmail.com</a>
+    </p>
 
-      <p class="section-label">instagram</p>
-      <p class="contact-line">
-        <a href="https://instagram.com/" target="_blank">@corbinjlowry</a>
-      </p>
-
-      <p class="section-label">other</p>
-      <p class="contact-line">
-        open to projects, ideas, or just talking about something cool
-      </p>
-    </div>
-
-    <aside class="contact-side">
-      <p class="section-label">availability</p>
-      <p>
-        currently booking shoots and open to creative projects.
-      </p>
-
-      <p class="section-label">response time</p>
-      <p>
-        usually within a day or two.
-      </p>
-    </aside>
+    <p class="section-label">instagram</p>
+    <p class="contact-line">
+      <a href="https://instagram.com/" target="_blank">@corbinjlowry</a>
+    </p>
   </section>
 
   <div class="rule"></div>
@@ -78,10 +59,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     color: var(--muted);
   }
 
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 2rem;
+  .contact-methods {
     padding: 1.6rem 0;
   }
 
@@ -95,21 +73,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     border-bottom: 1px solid rgba(36, 31, 27, 0.2);
   }
 
-  .contact-side p {
-    margin: 0 0 1rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
   .contact-footer {
     padding-top: 1.2rem;
     color: var(--soft);
     font-size: 0.95rem;
-  }
-
-  @media (max-width: 900px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

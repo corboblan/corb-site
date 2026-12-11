@@ -1,5 +1,7 @@
 ---
 import { execFileSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { imageMetadata } from "astro/assets/utils";
 
 const images = import.meta.glob<string>(
   "/public/images/{photos,stuff}/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
@@ -31,17 +33,21 @@ const paths = new Set([
   ...Object.keys(images).sort().map((path) => path.slice(1))
 ]);
 
-const recentImages = [...paths]
+const recentImages = await Promise.all([...paths]
   .filter((path) => images[`/${path}`])
   .slice(0, 12)
-  .map((path) => {
+  .map(async (path) => {
     const [, , section, category] = path.split("/");
+    const { width, height } = await imageMetadata(await readFile(path), path);
     return {
       src: images[`/${path}`],
       href: `/${section}/${category}`,
-      label: category.replaceAll("-", " ")
+      label: category.replaceAll("-", " "),
+      width,
+      height
     };
-  });
+  }));
+const lastImage = recentImages.at(-1);
 ---
 
 {recentImages.length > 0 && (
@@ -55,10 +61,10 @@ const recentImages = [...paths]
         </div>
       )}
     </div>
-    <div class="carousel-track" tabindex="0" role="region" aria-label="Scrollable recent images">
-      {recentImages.map(({ src, href, label }, index) => (
-        <a href={href} aria-label={`Image ${index + 1} · View ${label} gallery`} class:list={["carousel-slide", { "is-leading": index === 0 }]}>
-          <img src={src} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+    <div class="carousel-track" style={`--last-ratio: ${lastImage!.width / lastImage!.height}`} tabindex="0" role="region" aria-label="Scrollable recent images">
+      {recentImages.map(({ src, href, label, width, height }, index) => (
+        <a href={href} style={`--image-ratio: ${width / height}`} aria-label={`Image ${index + 1} · View ${label} gallery`} class:list={["carousel-slide", { "is-leading": index === 0 }]}>
+          <img src={src} width={width} height={height} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
         </a>
       ))}
     </div>
@@ -148,8 +154,9 @@ const recentImages = [...paths]
   }
 
   .carousel-track {
-    --slide-width: clamp(15rem, 48%, 36rem);
-    --slide-gap: 0.85rem;
+    --slide-height: clamp(14rem, 34vw, 27rem);
+    --slide-max-width: 80%;
+    --slide-gap: 0.65rem;
     display: flex;
     align-items: center;
     gap: var(--slide-gap);
@@ -160,12 +167,13 @@ const recentImages = [...paths]
 
   .carousel-track:has(.carousel-slide:nth-child(2))::after {
     content: "";
-    flex: 0 0 max(0px, calc(100% - var(--slide-width) - var(--slide-gap)));
+    --last-width: min(var(--slide-max-width), calc(var(--slide-height) * var(--last-ratio)));
+    flex: 0 0 max(0px, calc(100% - var(--last-width) - var(--slide-gap)));
   }
 
   .carousel-slide {
-    flex: 0 0 var(--slide-width);
-    aspect-ratio: 4 / 3;
+    flex: 0 0 min(var(--slide-max-width), calc(var(--slide-height) * var(--image-ratio)));
+    min-width: 0;
     scroll-snap-align: start;
   }
 
@@ -176,22 +184,13 @@ const recentImages = [...paths]
   img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: left center;
-    transform: scale(0.82);
-    transform-origin: left center;
+    height: auto;
+    transform: scale(0.94);
     transition: transform 180ms ease;
   }
 
   .is-leading img {
     transform: scale(1);
-  }
-
-  @media (max-width: 640px) {
-    .carousel-track {
-      --slide-width: 80%;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
